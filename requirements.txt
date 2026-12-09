@@ -1,0 +1,8 @@
+fhir.resources
+pandas
+numpy
+sqlalchemy
+psycopg[binary]
+python-dotenv
+fastapi
+uvicorn
