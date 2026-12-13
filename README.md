@@ -1,6 +1,6 @@
-# Diabetes and Cardiovascular Health Informatics Platform
+# Diabetes and Cardiovascular Health Informatics Dashboard
 
-A small end-to-end health informatics project. It generates a synthetic cohort of people with type 2 diabetes as FHIR R4 resources, checks and stores them in PostgreSQL, serves them through a FastAPI backend, and shows the results on a Chart.js dashboard.
+A prototype end-to-end health informatics project. It generates a synthetic cohort of people with type 2 diabetes as FHIR R4 resources, checks and stores them in PostgreSQL, serves them through a FastAPI backend, and shows the results on a Chart.js dashboard.
 
 **All data is synthetic. No real patient information is used anywhere in this repository.**
 
@@ -18,15 +18,9 @@ A small end-to-end health informatics project. It generates a synthetic cohort o
 
 ## Architecture
 
-```mermaid
-flowchart LR
-    A[Notebook: synthetic cohort generator] --> B[Structure check with fhir.resources]
-    B --> C[(PostgreSQL: JSONB resources and flat tables)]
-    A --> D[Data quality rules]
-    D --> C
-    C --> E[FastAPI: dashboard and FHIR-shaped endpoints]
-    E --> F[Dashboard: HTML, CSS, JavaScript, Chart.js]
-```
+![Architecture diagram](docs/architecture.png)
+
+*The structure check validates resource shape only. It does not enforce code lists or profiles.*
 
 ## Tech stack
 

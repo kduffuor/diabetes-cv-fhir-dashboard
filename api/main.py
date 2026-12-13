@@ -24,7 +24,7 @@ BP_TARGET = (130, 80)
 BP_HIGH = (140, 90)
 LDL_HIGH = 3.5
 
-app = FastAPI(title="Diabetes and Cardiovascular Health Informatics Platform", version="1.0")
+app = FastAPI(title="Diabetes and Cardiovascular Health Informatics Dashboard", version="1.0")
 
 FEATURES_SQL = """
 SELECT p.id, p.age, p.gender,
