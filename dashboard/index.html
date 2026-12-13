@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Diabetes and Cardiovascular Health Informatics Platform</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="banner">
+  <span class="logo" data-icon="heart"></span>
+  <div class="titles"><h1>Diabetes and Cardiovascular Health Informatics</h1>
+  <p>FHIR R4 synthetic cohort, Canadian context. All data is simulated.</p></div>
+  <div class="chip"><span data-icon="calendar"></span><div><small>Data as of</small><strong id="asOf">–</strong></div></div>
+</header>
+<main>
+  <section class="kpis" id="kpis"></section>
+  <section class="grid">
+    <article class="card"><h2><span data-icon="trend"></span>Mean HbA1c trend</h2><div class="body"><div class="box"><canvas id="trendChart"></canvas></div></div></article>
+    <article class="card"><h2><span data-icon="users"></span>Latest HbA1c distribution (patients)</h2><div class="body"><div class="box"><canvas id="distributionChart"></canvas></div></div></article>
+    <article class="card"><h2><span data-icon="activity"></span>Blood pressure control by age</h2><div class="body"><p class="note">Share of patients below 130/80 mmHg</p><div class="box"><canvas id="bpChart"></canvas></div></div></article>
+    <article class="card"><h2><span data-icon="pie"></span>Risk factor tiers (patients)</h2><div class="body"><div class="donut"><div class="box"><canvas id="riskChart"></canvas></div><ul id="riskLegend" class="legend"></ul></div><p class="note" id="riskNote"></p></div></article>
+    <article class="card span2"><h2><span data-icon="clip"></span>Data quality checks</h2><div class="body">
+      <table><thead><tr><th>Check</th><th>Checked</th><th>Failed</th><th>Pass rate</th><th>Status</th></tr></thead><tbody id="qualityRows"></tbody></table></div></article>
+  </section>
+  <section class="insights"><h2>Key insights</h2><ul id="insights"></ul></section>
+  <p id="error" class="error" hidden></p>
+</main>
+<footer>
+  Synthetic data generated for this portfolio project and tagged as test data. Thresholds are illustrative, not clinical advice.
+  Nine data quality problems were injected on purpose to demonstrate the checks, and flagged records are excluded from the charts.
+</footer>
+<script src="vendor/chart.umd.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
